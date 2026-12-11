@@ -14,10 +14,19 @@ class NoProviderError(Exception):
 
 
 def write_csv(rows: list[dict], path: str | Path) -> None:
-    # TODO: step 6
-    raise NotImplementedError
+    with open(path, "w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=CSV_COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def choose_provider(rows: list[dict], max_latency_ms: float = MAX_LATENCY_MS) -> str:
-    # TODO: step 7
-    raise NotImplementedError
+    answered = [row for row in rows if row["failures"] < row["requests"]]
+    if not answered:
+        raise NoProviderError("no provider answered any question")
+    fast_enough = [row for row in answered if row["avg_latency_ms"] <= max_latency_ms]
+    if fast_enough:
+        best = min(fast_enough, key=lambda row: (row["avg_cost"], row["avg_latency_ms"]))
+    else:
+        best = min(answered, key=lambda row: row["avg_latency_ms"])
+    return best["provider"]
