@@ -1,0 +1,26 @@
+[
+  {
+    "name": "simorgh",
+    "base_url": "https://api.simorgh.example/v1",
+    "api_key_env": "SIMORGH_API_KEY",
+    "model": "simorgh-chat-3",
+    "input_per_million": 45000,
+    "output_per_million": 180000
+  },
+  {
+    "name": "qoqnoos",
+    "base_url": "https://llm.qoqnoos.example/v1/",
+    "api_key_env": "QOQNOOS_API_KEY",
+    "model": "qoqnoos-large",
+    "input_per_million": 30000,
+    "output_per_million": 120000
+  },
+  {
+    "name": "homa",
+    "base_url": "https://homa.example/openai/v1",
+    "api_key_env": "HOMA_API_KEY",
+    "model": "homa-flash",
+    "input_per_million": 15000,
+    "output_per_million": 60000
+  }
+]
