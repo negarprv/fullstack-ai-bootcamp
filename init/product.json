@@ -1,0 +1,12 @@
+{
+  "name": "هدفون بی‌سیم نوا مدل ۷",
+  "price_toman": 3490000,
+  "battery_hours": 38,
+  "full_charge_minutes": 90,
+  "noise_cancelling": true,
+  "weight_grams": 248,
+  "colors": ["مشکی", "سفید", "سرمه‌ای"],
+  "bluetooth": "5.4",
+  "warranty_months": 18,
+  "in_the_box": ["هدفون", "کابل شارژ", "کیف پارچه‌ای"]
+}
