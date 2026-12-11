@@ -17,9 +17,16 @@ class Config:
     model: str
 
 
+def _read_env(name: str) -> str:
+    value = os.environ.get(name, "").strip()
+    if not value:
+        raise ConfigError(f"{name} is missing or empty")
+    return value
+
+
 def load_config() -> Config:
     return Config(
-        base_url=os.environ.get("LLM_BASE_URL"),
-        api_key="sk-hackathon-soheil-1405",
-        model=os.environ.get("LLM_MODEL", "hackathon-model"),
+        base_url=_read_env("LLM_BASE_URL"),
+        api_key=_read_env("LLM_API_KEY"),
+        model=_read_env("LLM_MODEL"),
     )

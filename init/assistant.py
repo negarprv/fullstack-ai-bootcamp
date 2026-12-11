@@ -51,18 +51,24 @@ class ProductAssistant:
         self.total_cost = 0.0
 
     def ask(self, question: str) -> Reply:
-        self.history.append({"role": "user", "content": question})
-        messages = [{"role": "user", "content": question}, {"role": "system", "content": self.system}]
+        question = question.strip()
+        if not question:
+            raise ValueError("question is empty")
+        user_message = {"role": "user", "content": question}
+        messages = [{"role": "system", "content": self.system}] + self.history + [user_message]
         try:
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                temperature=1.0,
-                max_completion_tokens=1000,
+                temperature=self.temperature,
+                max_completion_tokens=self.max_tokens,
             )
         except openai.APIError as error:
             raise AssistantError(str(error)) from error
-        text = response.choices[0].message.content
+        choice = response.choices[0]
+        text = (choice.message.content or "").strip()
         cost = reply_cost(response.usage.prompt_tokens, response.usage.completion_tokens)
-        self.total_cost += cost
-        return Reply(text=text, truncated=False, cost=cost)
+        self.history.append(user_message)
+        self.history.append({"role": "assistant", "content": text})
+        self.total_cost = round(self.total_cost + cost, 2)
+        return Reply(text=text, truncated=choice.finish_reason == "length", cost=cost)
