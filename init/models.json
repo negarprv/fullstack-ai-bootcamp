@@ -1,0 +1,10 @@
+{
+  "chat": [
+    {"name": "nava-lite", "inputs": ["text", "image_url"], "price": 0.15},
+    {"name": "nava-docs", "inputs": ["text", "file"], "price": 0.3},
+    {"name": "nava-vision", "inputs": ["text", "image_url", "file"], "price": 0.6},
+    {"name": "nava-omni", "inputs": ["text", "image_url", "file", "input_audio"], "price": 2.4}
+  ],
+  "transcribe": "nava-transcribe",
+  "video": "nava-motion"
+}
