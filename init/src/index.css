@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Vazirmatn, "IRANSansX", Tahoma, "Segoe UI", sans-serif;
+}
