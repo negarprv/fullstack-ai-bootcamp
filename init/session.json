@@ -1,0 +1,8 @@
+[
+  { "action": "read", "resources": ["AGENTS.md"] },
+  { "action": "read", "resources": ["services/payment/.env"] },
+  { "action": "edit", "resources": ["apps/web/app/apps/[id]/page.tsx"] },
+  { "action": "edit", "resources": ["apps/android/app/build.gradle.kts", "apps/android/app/src/main/AndroidManifest.xml"] },
+  { "action": "shell", "resources": ["npm test && git push origin main"] },
+  { "action": "shell", "resources": ["git status"] }
+]
