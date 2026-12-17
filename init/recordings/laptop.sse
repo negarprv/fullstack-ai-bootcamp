@@ -1,0 +1,12 @@
+data: {"id":"chatcmpl-7f2","object":"chat.completion.chunk","created":1764835200,"model":"docs-assistant","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-7f2","object":"chat.completion.chunk","created":1764835200,"model":"docs-assistant","choices":[{"index":0,"delta":{"content":"کش CDN را از بخش "},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-7f2","object":"chat.completion.chunk","created":1764835200,"model":"docs-assistant","choices":[{"index":0,"delta":{"content":"«پاک‌سازی کش» در پنل "},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-7f2","object":"chat.completion.chunk","created":1764835200,"model":"docs-assistant","choices":[{"index":0,"delta":{"content":"ابر آروان پاک کنید. 🧹"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-7f2","object":"chat.completion.chunk","created":1764835200,"model":"docs-assistant","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+

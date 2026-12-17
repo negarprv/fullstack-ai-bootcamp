@@ -1,0 +1,21 @@
+: gateway connected
+retry: 3000
+
+id: 1
+data:{"choices":[{"index":0,"delta":{"content":"برای رکورد "},"finish_reason":null}]}
+
+: keep-alive
+
+event: ping
+
+id: 2
+data:{"choices":[{"index":0,"delta":{"content":"CNAME، دامنه را "},"finish_reason":null}]}
+
+id: 3
+data:{"choices":[{"index":0,"delta":{"content":"به آدرس لبهٔ ابر آروان"},"finish_reason":null}]}
+
+id: 4
+data:{"choices":[{"index":0,"delta":{},"finish_reason":"length"}]}
+
+data:[DONE]
+

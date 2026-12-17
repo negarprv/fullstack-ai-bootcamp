@@ -1,0 +1,12 @@
+data: {"choices":[{"index":0,"delta":{"content":"برای گرفتن گواهی SSL "},"finish_reason":null}]}
+
+data: {"choices":[{"index":0,"delta":{"content":"رایگان، اول دامنه را "},"finish_reason":null}]}
+
+event: error
+data: {
+data:   "error": {
+data:     "message": "سهمیهٔ امروز این کلید تمام شد.",
+data:     "code": "quota_exceeded"
+data:   }
+data: }
+
