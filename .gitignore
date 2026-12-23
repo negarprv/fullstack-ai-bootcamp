@@ -7,3 +7,5 @@ benchmark.csv
 *.zip
 .pytest_cache/
 node_modules/
+*.db
+*.sqlite3
