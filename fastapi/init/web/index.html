@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دستیار مستندات ابر آروان</title>
+<style>
+  * { box-sizing:border-box }
+  body { background:#eef7f7; color:#143638; margin:0; font:1rem/1.9 Tahoma,sans-serif }
+  main { width:min(40rem,94%); margin:8vh auto; background:white; padding:clamp(1rem,4vw,2rem);
+         border:1px solid #c2dada; border-radius:1.4rem; box-shadow:0 10px 35px #1233 }
+  h1 { font-size:1.4rem; margin:0 }
+  p { margin:.25rem 0 1.5rem; color:#456365 }
+  textarea,button { font:inherit; padding:.65rem .9rem; border-radius:.7rem }
+  textarea { display:block; resize:vertical; width:100%; border:1px solid #689798 }
+  button { background:#006c68; color:white; border:0; cursor:pointer }
+  button:disabled { opacity:.55; cursor:wait }
+  #status { margin-inline-start:1rem }
+  #answer { white-space:pre-wrap; overflow-wrap:anywhere; padding:1rem; background:#e8f7f5;
+            border-radius:.7rem; min-height:7rem; margin-bottom:1rem }
+  div { margin-top:1rem }
+</style>
+<main>
+  <h1>دستیار مستندات ابر آروان</h1>
+  <p>هر پرسش را جداگانه می‌فرستیم. دستیار به پرسش قبلی دسترسی ندارد.</p>
+  <div id="answer" dir="auto" aria-live="polite">پاسخ را همین‌جا می‌بینید.</div>
+  <form>
+    <label for="question">پرسش شما</label>
+    <textarea id="question" rows="3" required placeholder="چطور برای سایتم دامنه تعریف کنم؟"></textarea>
+    <div><button>ارسال پرسش</button><span id="status" role="status"></span></div>
+  </form>
+</main>
+<script>
+const form = document.querySelector('form');
+const button = form.querySelector('button');
+const question = document.querySelector('#question');
+const answer = document.querySelector('#answer');
+const statusLine = document.querySelector('#status');
+
+async function* readLines(stream) {
+  let line = '', afterCR = false;
+  for await (const chunk of stream.pipeThrough(new TextDecoderStream())) {
+    for (const ch of chunk) {
+      if (afterCR && ch === '\n') {
+        afterCR = false;
+        continue;
+      }
+      afterCR = ch === '\r';
+      if (afterCR || ch === '\n') {
+        yield line;
+        line = '';
+      } else {
+        line += ch;
+      }
+    }
+  }
+}
+
+async function readEvents(stream) {
+  let data = [];
+  for await (const line of readLines(stream)) {
+    if (line.startsWith('data:')) data.push(line.slice(5).replace(/^ /, ''));
+    if (line || !data.length) continue;
+    const payload = data.join('\n');
+    data = [];
+    if (payload === '[DONE]') return;
+    const event = JSON.parse(payload);
+    if (event.error) throw new Error('interrupted');
+    answer.textContent += event.text;
+  }
+  throw new Error('interrupted');
+}
+
+form.onsubmit = async event => {
+  event.preventDefault();
+  button.disabled = true;
+  answer.textContent = '';
+  statusLine.textContent = 'منتظر پاسخ…';
+  try {
+    const response = await fetch('http://127.0.0.1:8000/api/chat', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:question.value})
+    });
+    if (!response.ok) throw new Error((await response.json()).detail);
+    await readEvents(response.body);
+    statusLine.textContent = 'پاسخ کامل شد.';
+  } catch (error) {
+    const messages = {
+      invalid_message:'یک پرسش بین ۱ تا ۱۰۰۰ کاراکتر بنویسید.',
+      model_unavailable:'مدل در دسترس نیست.',
+      interrupted:'ارتباط قطع شد. دوباره تلاش کنید.'
+    };
+    statusLine.textContent = messages[error.message] || 'اتصال به سرور را بررسی کنید.';
+  } finally {
+    button.disabled = false;
+  }
+};
+</script>
+</html>
