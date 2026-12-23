@@ -1,19 +1,32 @@
+import json
 from collections.abc import AsyncIterator
 
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, OpenAIError
 from openai.types.chat import ChatCompletionChunk
+
+from provider import SYSTEM
 
 
 async def open_stream(client: AsyncOpenAI, model: str, message: str):
-    # Bug: this requests a single answer without the system message.
     return await client.chat.completions.create(
-        model="demo", messages=[{"role": "user", "content": message}]
+        model=model,
+        messages=[
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": message},
+        ],
+        stream=True,
     )
 
 
 async def events(stream: AsyncIterator[ChatCompletionChunk]) -> AsyncIterator[str]:
-    # Bug: the page expects SSE events, not a single raw string.
-    answer = ""
-    async for chunk in stream:
-        answer += chunk.choices[0].delta.content
-    yield answer
+    try:
+        async for chunk in stream:
+            if not chunk.choices:
+                continue
+            text = chunk.choices[0].delta.content
+            if text:
+                yield f"data: {json.dumps({'text': text})}\n\n"
+    except OpenAIError:
+        yield f"data: {json.dumps({'error': 'interrupted'})}\n\n"
+        return
+    yield "data: [DONE]\n\n"
